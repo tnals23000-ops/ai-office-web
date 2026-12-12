@@ -367,6 +367,7 @@ button { cursor: pointer; border: 0; background: none; }
 }
 
 .composer {
+  margin-top: auto;
   border-top: 1px solid var(--line);
   background: var(--card);
   padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
