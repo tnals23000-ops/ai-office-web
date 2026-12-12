@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f3f5">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 비서실 · 피클 × 메타 뮤즈</title>
+<link rel="preconnect" href="https://accounts.google.com">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<div class="app">
+
+  <section class="login" id="loginView" hidden>
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🤖</span>
+        <div class="brand-text">
+          <h1>AI 비서실</h1>
+          <p>피클 · 메타 뮤즈 자동 회의</p>
+        </div>
+      </div>
+      <p class="login-copy">허용된 Google 계정으로만 들어갈 수 있어요.</p>
+      <div class="google-slot" id="googleSlot"></div>
+      <button class="ghost" id="devLoginButton" hidden>테스트 로그인</button>
+      <p class="note" id="loginNote"></p>
+    </div>
+  </section>
+
+  <section class="workspace" id="workspaceView" hidden>
+    <header class="topbar">
+      <div class="topbar-title"><span class="live-dot" aria-hidden="true"></span>AI 비서실</div>
+      <div class="topbar-right">
+        <span class="who" id="whoami"></span>
+        <button class="link" id="logoutButton" type="button">나가기</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="비서실 화면">
+      <button class="tab" data-tab="instruction" role="tab" type="button">비서실 지시</button>
+      <button class="tab is-active" data-tab="chat" role="tab" type="button">에이전트 채팅방</button>
+    </nav>
+
+    <main class="panels">
+
+      <!-- 비서실 지시 -->
+      <section class="panel" id="panel-instruction" role="tabpanel" hidden>
+        <div class="panel-inner">
+          <div class="panel-head">
+            <h2>대상에게 한 번만 묻기</h2>
+            <p>회의 없이 질문 하나를 던지고 답을 기다려요.</p>
+          </div>
+          <div class="segmented" id="targetSelect" role="group" aria-label="지시 대상">
+            <button class="seg is-active" data-target="muse" type="button">메타 뮤즈</button>
+            <button class="seg" data-target="pickle" type="button">피클AI</button>
+          </div>
+          <textarea class="input" id="instructionInput" rows="3"
+            placeholder="예: 이번 주 신상품 소싱 아이디어 3개만 뽑아 줘"></textarea>
+          <div class="send-row">
+            <span class="hint" id="instructionHint">25초마다 답을 확인해요</span>
+            <button class="primary" id="instructionSend" type="button">지시 보내기</button>
+          </div>
+
+          <div class="history">
+            <div class="history-head">
+              <h3>최근 지시</h3>
+              <span class="count" id="instructionCount"></span>
+            </div>
+            <div class="card-list" id="instructionList"></div>
+            <p class="empty" id="instructionEmpty">아직 보낸 지시가 없어요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 에이전트 채팅방 -->
+      <section class="panel panel-chat" id="panel-chat" role="tabpanel">
+        <div class="chat-head">
+          <div>
+            <h2>에이전트 채팅방</h2>
+            <p id="chatStatus">불러오는 중…</p>
+          </div>
+          <button class="link" id="tidyButton" type="button">정리</button>
+        </div>
+
+        <div class="thread" id="thread" aria-live="polite"></div>
+
+        <div class="tidy-note" id="tidyNote" hidden>
+          <span>화면만 정리했어요. 대화는 그대로 남아 있어요.</span>
+          <button class="link" id="restoreButton" type="button">되돌리기</button>
+        </div>
+
+        <div class="composer">
+          <div class="mode-row" role="group" aria-label="보내기 방식">
+            <button class="mode" data-mode="once" type="button">💬 1회 질문</button>
+            <button class="mode is-active" data-mode="meeting" type="button">🤝 자동 회의</button>
+          </div>
+
+          <div class="target-row" id="chatTargetRow" hidden>
+            <button class="chip is-active" data-chat-target="pickle" type="button">피클AI에게</button>
+            <button class="chip" data-chat-target="muse" type="button">메타 뮤즈에게</button>
+          </div>
+
+          <div class="turn-row" id="turnRow">
+            <button class="turn" data-turns="4" type="button">4턴</button>
+            <button class="turn" data-turns="6" type="button">6턴</button>
+            <button class="turn" data-turns="8" type="button">8턴</button>
+          </div>
+
+          <div class="input-row">
+            <textarea class="input" id="chatInput" rows="1" placeholder="회의 주제를 적고 시작하기"></textarea>
+            <button class="primary send" id="chatSend" type="button" aria-label="보내기">↑</button>
+          </div>
+          <div class="composer-status" id="composerStatus">회의 4/4 · 다음 답변을 기다려요</div>
+        </div>
+      </section>
+
+    </main>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

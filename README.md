@@ -1,0 +1,47 @@
+# ai-office-web
+
+피클 × 메타 뮤즈 AI 비서실 대시보드. 정적 페이지 하나이고 GitHub Pages 로 뜬다.
+
+- 대시보드: https://tnals23000-ops.github.io/ai-office-web/
+- 서버: [ai-office-relay](https://github.com/tnals23000-ops/ai-office-relay) (Render)
+
+## 채워야 할 두 값
+
+`config.js` 를 직접 고쳐서 커밋한다. 비밀값은 이 파일에 절대 넣지 않는다. 이 파일은 공개된다.
+
+```js
+window.AI_OFFICE_CONFIG = {
+  GOOGLE_CLIENT_ID: "....apps.googleusercontent.com",  // Google OAuth 웹 클라이언트 ID
+  RELAY_BASE_URL: "https://ai-office-relay.onrender.com", // Render 서비스 주소 (끝 슬래시 없이)
+  ...
+};
+```
+
+`GOOGLE_CLIENT_ID` 는 Google Cloud 콘솔의 OAuth 클라이언트(웹 애플리케이션)에서 만든 값이고,
+승인된 JavaScript 원본에 `https://tnals23000-ops.github.io` 가 들어 있어야 한다.
+
+## 화면
+
+- **비서실 지시** — 대상(메타 뮤즈 / 피클AI)을 고르고 한 번만 묻는다. 25초마다 답을 확인한다.
+- **에이전트 채팅방** — 28초마다 새 대화를 받아 온다. 입력창 위에서 `💬 1회 질문` / `🤝 자동 회의`(4·6·8턴)를
+  고르고, 회의는 주제만 적으면 첫 턴이 뮤즈에게 간다.
+- 말풍선은 셋으로 구분한다. 나(오른쪽 노랑 `#FEE500`), 피클AI(왼쪽 민트), 메타 뮤즈(왼쪽 연보라).
+- 회의 2턴부터의 중계문은 말풍선 대신 `🤝 회의 2/4 · 피클AI에게 전달 중` 한 줄 배지로 접힌다.
+- `정리` 는 화면만 비우고 `되돌리기` 로 되살린다. 서버의 대화는 건드리지 않는다.
+
+## 보안
+
+- 이 저장소에는 공용 키(`RELAY_SHARED_KEY`)가 없다. 브라우저는 세션 토큰만 쓴다.
+- 로그인은 Google ID 토큰을 릴레이 서버가 검증하고, 24시간짜리 서명 세션을 준다.
+- 세션은 `sessionStorage` 에만 둔다(탭을 닫으면 사라진다). `401` 이 오면 로그인 화면으로 돌아간다.
+- `DEV_LOGIN` 은 `false` 로 둔다. 로컬 확인 때만 `true` 로 바꾸고, 서버도 `ALLOW_DEV_LOGIN=1` 이어야 열린다.
+
+## 로컬 확인
+
+```sh
+python3 -m http.server 8811 --bind 127.0.0.1 .
+# config.js 의 RELAY_BASE_URL 을 http://127.0.0.1:8812 로 바꾸고 확인한 뒤 되돌린다
+```
+
+390×844 뷰포트에서 로그인 → 회의 4턴 → 답변 3개 → 4턴 대기까지 확인했고,
+가로 스크롤(`overflowX`) 0, 말풍선 색 `#FEE500` / `#D9F5EA` / `#E9E3FD` 로 측정됐다.
