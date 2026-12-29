@@ -10,14 +10,15 @@
 
   var AGENTS = {
     pickle: { label: "피클AI", initial: "피", className: "pickle" },
-    muse: { label: "메타 뮤즈", initial: "뮤", className: "muse" }
+    muse: { label: "메타 뮤즈", initial: "뮤", className: "muse" },
+    codex: { label: "코덱스", initial: "코", className: "codex" }
   };
 
   var state = {
     session: null,
     tab: "chat",
     mode: "meeting",
-    turns: 4,
+    turns: 3,
     chatTarget: "pickle",
     instructionTarget: "muse",
     items: [],
@@ -44,7 +45,10 @@
   }
 
   function agentOf(item) {
-    return item && item.source === "pickle" ? "pickle" : "muse";
+    var source = item && item.source;
+    if (source === "pickle") return "pickle";
+    if (source === "codex") return "codex";
+    return "muse";
   }
 
   /* '[자동 회의 n/m] 주제:' 머리말을 떼고 주제 원문만 남긴다. */
@@ -282,6 +286,13 @@
     return count;
   }
 
+  function lastPendingItem() {
+    for (var i = state.items.length - 1; i >= 0; i -= 1) {
+      if (state.items[i].status === "pending") return state.items[i];
+    }
+    return null;
+  }
+
   function updateStatus() {
     var waiting = pendingCount() > 0;
     var chatStatus = $("chatStatus");
@@ -299,7 +310,12 @@
     if (state.sending) {
       composer.textContent = "보내는 중…";
     } else if (state.mode === "meeting") {
-      composer.textContent = "회의 " + state.turns + "/" + state.turns + (waiting ? " · 다음 답변을 기다려요" : " · 회의를 시작해 보세요");
+      var pending = lastPendingItem();
+      if (pending && pending.meeting_id) {
+        composer.textContent = "회의 " + (pending.turn_index || 1) + "/" + (pending.max_turns || state.turns) + " · 다음 답변을 기다려요";
+      } else {
+        composer.textContent = waiting ? "다음 답변을 기다려요" : ("회의 " + state.turns + "턴 · 회의를 시작해 보세요");
+      }
     } else {
       composer.textContent = waiting ? "다음 답변을 기다려요" : "한 번 묻고 답을 기다려요";
     }
@@ -639,7 +655,7 @@
     var savedMode = safeGet(MODE_KEY);
     if (savedMode === "once" || savedMode === "meeting") state.mode = savedMode;
     var savedTurns = Number(safeGet(TURNS_KEY));
-    if ([4, 6, 8].indexOf(savedTurns) !== -1) state.turns = savedTurns;
+    if ([3, 6, 9].indexOf(savedTurns) !== -1) state.turns = savedTurns;
 
     bind();
     state.session = loadSession();

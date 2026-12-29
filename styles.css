@@ -9,6 +9,8 @@
   --mint-deep: #12a37b;
   --lav: #e9e3fd;
   --lav-deep: #7c5cf0;
+  --sky: #dceeff;
+  --sky-deep: #1e6fb8;
   --danger: #c0392b;
 }
 
@@ -303,6 +305,7 @@ button { cursor: pointer; border: 0; background: none; }
 }
 .avatar.pickle { background: var(--mint-deep); }
 .avatar.muse { background: var(--lav-deep); }
+.avatar.codex { background: var(--sky-deep); }
 
 .name { font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 4px 2px; }
 
@@ -318,6 +321,7 @@ button { cursor: pointer; border: 0; background: none; }
 .bubble.me { background: var(--yellow); border-bottom-right-radius: 5px; }
 .bubble.pickle { background: var(--mint); border-bottom-left-radius: 5px; }
 .bubble.muse { background: var(--lav); border-bottom-left-radius: 5px; }
+.bubble.codex { background: var(--sky); border-bottom-left-radius: 5px; }
 
 .tag {
   display: inline-block;
@@ -385,7 +389,7 @@ button { cursor: pointer; border: 0; background: none; }
 }
 .mode.is-active { background: var(--ink); color: #fff; }
 
-.target-row, .turn-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.target-row, .turn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .chip, .turn {
   padding: 7px 12px;
   border-radius: 999px;
