@@ -11,6 +11,8 @@
   --lav-deep: #7c5cf0;
   --sky: #dceeff;
   --sky-deep: #1e6fb8;
+  --peach: #ffe8d6;
+  --peach-deep: #b8501e;
   --danger: #c0392b;
 }
 
@@ -177,7 +179,7 @@ button { cursor: pointer; border: 0; background: none; }
 
 .segmented {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   margin: 14px 0 12px;
   padding: 4px;
   background: #e9eaee;
@@ -185,11 +187,14 @@ button { cursor: pointer; border: 0; background: none; }
 }
 .seg {
   flex: 1;
-  padding: 9px;
+  min-width: 0;
+  padding: 9px 4px;
   border-radius: 10px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
+  white-space: nowrap;
+  text-align: center;
 }
 .seg.is-active { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12); }
 
@@ -306,6 +311,7 @@ button { cursor: pointer; border: 0; background: none; }
 .avatar.pickle { background: var(--mint-deep); }
 .avatar.muse { background: var(--lav-deep); }
 .avatar.codex { background: var(--sky-deep); }
+.avatar.dots { background: var(--peach-deep); }
 
 .name { font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 0 4px 2px; }
 
@@ -322,6 +328,7 @@ button { cursor: pointer; border: 0; background: none; }
 .bubble.pickle { background: var(--mint); border-bottom-left-radius: 5px; }
 .bubble.muse { background: var(--lav); border-bottom-left-radius: 5px; }
 .bubble.codex { background: var(--sky); border-bottom-left-radius: 5px; }
+.bubble.dots { background: var(--peach); border-bottom-left-radius: 5px; }
 
 .tag {
   display: inline-block;

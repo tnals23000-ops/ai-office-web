@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f3f5">
 <meta name="robots" content="noindex, nofollow">
-<title>AI 비서실 · 피클 × 메타 뮤즈 × 코덱스</title>
+<title>AI 비서실 · 피클 × 메타 뮤즈 × 코덱스 × 닷츠</title>
 <link rel="preconnect" href="https://accounts.google.com">
 <link rel="stylesheet" href="styles.css">
 <script src="config.js"></script>
@@ -20,7 +20,7 @@
         <span class="brand-mark" aria-hidden="true">🤖</span>
         <div class="brand-text">
           <h1>AI 비서실</h1>
-          <p>피클 · 메타 뮤즈 · 코덱스 자동 회의</p>
+          <p>피클 · 메타 뮤즈 · 코덱스 · 닷츠 자동 회의</p>
         </div>
       </div>
       <p class="login-copy">허용된 Google 계정으로만 들어갈 수 있어요.</p>
@@ -57,6 +57,7 @@
             <button class="seg is-active" data-target="muse" type="button">메타 뮤즈</button>
             <button class="seg" data-target="pickle" type="button">피클AI</button>
             <button class="seg" data-target="codex" type="button">코덱스</button>
+            <button class="seg" data-target="dots" type="button">닷츠</button>
           </div>
           <textarea class="input" id="instructionInput" rows="3"
             placeholder="예: 이번 주 신상품 소싱 아이디어 3개만 뽑아 줘"></textarea>
@@ -103,19 +104,20 @@
             <button class="chip is-active" data-chat-target="pickle" type="button">피클AI에게</button>
             <button class="chip" data-chat-target="muse" type="button">메타 뮤즈에게</button>
             <button class="chip" data-chat-target="codex" type="button">코덱스에게</button>
+            <button class="chip" data-chat-target="dots" type="button">닷츠에게</button>
           </div>
 
           <div class="turn-row" id="turnRow">
-            <button class="turn is-active" data-turns="3" type="button">3턴 · 1바퀴</button>
-            <button class="turn" data-turns="6" type="button">6턴 · 2바퀴</button>
-            <button class="turn" data-turns="9" type="button">9턴 · 3바퀴</button>
+            <button class="turn is-active" data-turns="4" type="button">4턴 · 1바퀴</button>
+            <button class="turn" data-turns="8" type="button">8턴 · 2바퀴</button>
+            <button class="turn" data-turns="12" type="button">12턴 · 3바퀴</button>
           </div>
 
           <div class="input-row">
             <textarea class="input" id="chatInput" rows="1" placeholder="회의 주제를 적고 시작하기"></textarea>
             <button class="primary send" id="chatSend" type="button" aria-label="보내기">↑</button>
           </div>
-          <div class="composer-status" id="composerStatus">회의 3턴 · 회의를 시작해 보세요</div>
+          <div class="composer-status" id="composerStatus">회의 4턴 · 회의를 시작해 보세요</div>
         </div>
       </section>
 

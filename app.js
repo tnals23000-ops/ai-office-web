@@ -11,14 +11,15 @@
   var AGENTS = {
     pickle: { label: "피클AI", initial: "피", className: "pickle" },
     muse: { label: "메타 뮤즈", initial: "뮤", className: "muse" },
-    codex: { label: "코덱스", initial: "코", className: "codex" }
+    codex: { label: "코덱스", initial: "코", className: "codex" },
+    dots: { label: "닷츠", initial: "닷", className: "dots" }
   };
 
   var state = {
     session: null,
     tab: "chat",
     mode: "meeting",
-    turns: 3,
+    turns: 4,
     chatTarget: "pickle",
     instructionTarget: "muse",
     items: [],
@@ -48,6 +49,7 @@
     var source = item && item.source;
     if (source === "pickle") return "pickle";
     if (source === "codex") return "codex";
+    if (source === "dots") return "dots";
     return "muse";
   }
 
@@ -655,7 +657,7 @@
     var savedMode = safeGet(MODE_KEY);
     if (savedMode === "once" || savedMode === "meeting") state.mode = savedMode;
     var savedTurns = Number(safeGet(TURNS_KEY));
-    if ([3, 6, 9].indexOf(savedTurns) !== -1) state.turns = savedTurns;
+    if ([4, 8, 12].indexOf(savedTurns) !== -1) state.turns = savedTurns;
 
     bind();
     state.session = loadSession();
